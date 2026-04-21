@@ -1,0 +1,29 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: dify-client-demo
+  ai:
+    openai:
+      # 这里填 Dify 的 API 地址 (如果是工作流)
+      #base-url: https://api.dify.ai/v1
+      # 或者如果你部署的是本地
+      base-url: http://localhost:8080/v1
+
+      chat:
+        options:
+          #model: dify-workflow # 自定义模型名，实际上我们会通过代码指定具体逻辑
+          model: workflows # 自定义模型名，实际上我们会通过代码指定具体逻辑
+
+      # Dify 的 API Key (在 Dify 应用设置 -> API 访问凭证 获取)
+      #api-key: 你的_DIFY_API_KEY
+      #本地免费
+#      api-key: app-f0soM6KMxD7mYd9R4BMv2ozc
+      #付费
+      api-key: app-PCMXp7Ev5HW2WbR3eM9IeePs
+
+# 自定义配置，方便我们在代码里读取
+dify:
+  workflow-url: https://localhost:8080/v1/workflows/41311538-2cb0-4c9b-9dcd-15f5b50ffac3/run # 或者直接用 /chat-messages 接口
+  #workflow-url: https://localhost:8080/v1/workflows/你的工作流ID/run # 或者直接用 /chat-messages 接口
